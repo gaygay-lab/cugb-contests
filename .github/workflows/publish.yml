@@ -1,0 +1,72 @@
+name: Check notices and publish
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 0,6,12,18 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: competition-calendar
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    outputs:
+      sync: ${{ steps.sync.outcome }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: |
+          python -m unittest -v
+          node --check app.js
+      - name: Check both public columns
+        id: sync
+        continue-on-error: true
+        run: python sync.py
+      - name: Keep the last successful feed
+        if: steps.sync.outcome == 'success'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- feed.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh public competition notices"
+            git push origin HEAD:main
+          fi
+      - name: Stage only public site files
+        run: |
+          mkdir _public
+          cp index.html app.js style.css mark.svg ridge.svg data.json feed.json calendar.xlsx _public/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Flag a stale source while retaining the last verified data
+        if: needs.build.outputs.sync != 'success'
+        run: |
+          echo '::error::The site has been published with the previous feed. Check the upstream JWC fetch.'
+          exit 1
+
