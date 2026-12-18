@@ -1,0 +1,7 @@
+__pycache__/
+*.tmp
+*.pyc
+.venv/
+_public/
+.env
+~$*
