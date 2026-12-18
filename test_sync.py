@@ -108,7 +108,7 @@ class Incremental(unittest.TestCase):
         self.files = TemporaryDirectory()
         self.addCleanup(self.files.cleanup)
         self.folder = Path(self.files.name)
-        (self.folder / "data.json").write_text(json.dumps({"events": [OLD]}), "utf-8")
+        (self.folder / "year.json").write_text(json.dumps({"events": [OLD]}), "utf-8")
         self.feed = self.folder / "feed.json"
         self.pages = {
             STUDENTS: index(NEW, more=True),
@@ -143,7 +143,7 @@ class Incremental(unittest.TestCase):
     def test_new_date_for_id_in_history_referenced_by_more(self):
         prior = source(NEW["id"], "2026-12-01")
         original = dict(OLD, more=[{"url": prior["url"]}])
-        (self.folder / "data.json").write_text(json.dumps({"events": [original]}), "utf-8")
+        (self.folder / "year.json").write_text(json.dumps({"events": [original]}), "utf-8")
         self.assertEqual(self.refresh()["items"][0]["kind"], "变更")
 
     def test_failure_does_not_replace_feed(self):

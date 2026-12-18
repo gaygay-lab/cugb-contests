@@ -262,7 +262,7 @@ def collect(fetch, history, old, now):
 def update(folder, fetch, now):
     feed = folder / "feed.json"
     old = json.loads(feed.read_text("utf-8")) if feed.exists() else {"items": []}
-    history = json.loads((folder / "data.json").read_text("utf-8"))
+    history = json.loads((folder / "year.json").read_text("utf-8"))
     result = collect(fetch, history, old, now)
     # 两个栏目和所需详情全部成功后才替换原文件，网络失败不更新时间。
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=folder,
