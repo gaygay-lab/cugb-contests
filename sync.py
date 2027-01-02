@@ -1,11 +1,11 @@
-"""增量检查北地教务处两个公开栏目。仅发布短线索，人工核对后再纳入主表。"""
+"""增量检查北地教务处和相关校级、院级公告。只发布短线索，保留上次有效结果。"""
 from datetime import date, datetime, timedelta, timezone
 import json
 from pathlib import Path
 import re
 import tempfile
 import unicodedata
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 import requests
@@ -17,7 +17,19 @@ BEIJING = timezone(timedelta(hours=8))
 FIRST_DAY = date(2026, 12, 18)
 HOST = "https://jwc.cugb.edu.cn/"
 COLUMNS = {"学生专区": HOST + "xszq/", "学科竞赛": HOST + "sjcx/xkjs/"}
-ARTICLE = re.compile(r"https://jwc\.cugb\.edu\.cn/c/(\d{4}-\d{2}-\d{2})/(\d+)\.shtml")
+EXTRA_COLUMNS = {
+    "学工部": "https://bm.cugb.edu.cn/xgb/tzgg/",
+    "校团委": "https://bm.cugb.edu.cn/twx/wjtz/tzgg/",
+    "校团委校级组织": "https://bm.cugb.edu.cn/twx/jczs/xjzz/",
+    "经济管理学院": "https://sem.cugb.edu.cn/tzgg/",
+    "工程技术学院": "https://set.cugb.edu.cn/tzgg/",
+    "人工智能学院": "https://sai.cugb.edu.cn/xygg/",
+    "外国语学院": "https://sfl.cugb.edu.cn/tzgg/",
+}
+ARTICLE = re.compile(r"https://(?:(?:jwc|sem|set|sai)\.cugb\.edu\.cn|bm\.cugb\.edu\.cn/(?:xgb|twx))"
+                     r"/c/(\d{4}-\d{2}-\d{2})/(\d+)\.shtml")
+SFL_ARTICLE = re.compile(r"https://sfl\.cugb\.edu\.cn/tzgg/(\d+)\.jhtml")
+CET = re.compile(r"英语(?:四[、,和与/]?)?六级|四[、,]?六级考试|(?<![A-Za-z])CET(?:-?[46])?(?![A-Za-z])", re.I)
 PRIVATE = re.compile(
     r"@|https?[:：]|www\.|(?:[a-z0-9-]+\.)+(?:cn|com|org|edu|net)\b|"
     r"电话|手机|号码|联系人?|邮箱|邮件|微信|群|QQ|二维码|学号|姓名|身份证|通讯录|"
@@ -27,7 +39,8 @@ PRIVATE = re.compile(
 COMPETITION = re.compile(
     r"竞赛|大赛|比赛|联赛|挑战赛|选拔赛|锦标赛|决赛|邀请赛|对抗赛|奥林匹克|"
     r"杯|设计周|优秀作品展|作品征集|创新年会|黑客松|比拼|挑战杯|数学建模|"
-    r"赛道|赛项|校赛|赛区|赛程|天梯赛|创意赛|设计赛|技能赛|[A-Za-z]赛"
+    r"赛道|赛项|校赛|赛区|赛程|天梯赛|创意赛|设计赛|技能赛|[A-Za-z]赛|"
+    r"网络文化节|三创赛|创益劳动大赛|超算赛"
 )
 EXCLUDE = re.compile(r"教学竞赛|教师教学|教师讲课|教师基本功|教师授课|教师技能|"
                      r"招新|运动会|志愿者招募|评委招募|赛务人员|工作量核算")
@@ -39,13 +52,15 @@ def compact(s):
 
 def classify(title):
     s = compact(title)
+    if CET.search(s) and re.search(r"报名|报考|补报|资格确认|资格核对|考位", s):
+        return "六级"
     if not COMPETITION.search(s) or EXCLUDE.search(s):
         return None
     if re.search(r"获奖|公示|名单|表彰|拟推荐|获奖情况|结果|成绩公布", s):
         return "公示"
     if re.search(r"更改|补充|更正|变更|调整|延期|延长|推迟|提前|暂停|取消|改期|考场|勘误", s):
         return "变更"
-    if re.search(r"报名|举办|组织参加|开展|征集|选拔|参赛通知|参赛邀请|作品展|作品推荐|[比竞大]赛通知", s):
+    if re.search(r"报名|举办|组织参加|开展|征集|选拔|参赛通知|参赛邀请|作品展|作品推荐|[比竞大]赛通知|启动|征稿", s):
         return "报名"
     return "其他"
 
@@ -63,7 +78,7 @@ def read_index(html):
             raise ValueError("通知标题为空")
         url = urljoin(HOST, a["href"])
         match = ARTICLE.fullmatch(url)
-        if not match:
+        if not match or not url.startswith(HOST):
             if classify(text):
                 raise ValueError("竞赛链接格式变化，需要核对来源")
             continue
@@ -75,8 +90,56 @@ def read_index(html):
     return rows, more
 
 
+def read_additional(html, column):
+    """只解析指定栏目的正文标题与发布日期，略过配图、正文摘要和站外链接。"""
+    base = EXTRA_COLUMNS[column]
+    origin = urlsplit(base)
+    foreign = column == "外国语学院"
+    soup = BeautifulSoup(html, "html.parser")
+    rows = []
+    if foreign:
+        selector = ".m-list4 li a.con[href]"
+    elif column.startswith("校团委"):
+        selector = ".list-ul .list-li a[href]"
+    else:
+        selector = ".list_content .list_i_r a.p1[href]"
+    for a in soup.select(selector):
+        title = a.select_one(".txt h3") if foreign else a
+        text = " ".join(title.stripped_strings).strip() if title else ""
+        url = urljoin(base, a["href"])
+        target = urlsplit(url)
+        match = SFL_ARTICLE.fullmatch(url) if foreign else ARTICLE.fullmatch(url)
+        prefix = "/" + origin.path.split("/")[1] + "/" if origin.hostname == "bm.cugb.edu.cn" else "/"
+        if not match or target.netloc != origin.netloc or not target.path.startswith(prefix):
+            if classify(text):
+                raise ValueError("补充栏目竞赛链接格式变化")
+            continue
+        if foreign:
+            ym, day = a.select_one(".date span"), a.select_one(".date b")
+            if not ym or not day:
+                raise ValueError("学院公告缺少日期")
+            day_text = ym.get_text(strip=True) + "-" + day.get_text(strip=True).zfill(2)
+            key = match[1]
+        else:
+            stamp = a.parent.select_one(".list-li-date, p.pubdate, p.p2, p")
+            day_text = stamp.get_text(strip=True) if stamp else match[1]
+            key = match[2]
+        if not text:
+            raise ValueError("补充公告标题为空")
+        rows.append(dict(id=key, url=url, title=text, published=date.fromisoformat(day_text).isoformat()))
+    if not rows:
+        raise ValueError("补充栏目无有效公告")
+    if foreign:
+        more = bool(soup.select_one(".pages .on + li a[onclick]"))
+    else:
+        more = any(a.get("href") not in (None, "#", "") and "下一页" in a.get_text()
+                   for a in soup.select("a[href]"))
+    return rows, more
+
+
 def read_body(html):
-    body = BeautifulSoup(html, "html.parser").select_one(".detail_content_box")
+    body = BeautifulSoup(html, "html.parser").select_one(
+        ".detail_content_box, .detail-content, .detail_cont, .m-txt2 .txt")
     if not body:
         raise ValueError("未读到通知正文")
     if not body.get_text(strip=True) and not body.select_one("img, a[href]"):
@@ -158,6 +221,21 @@ def deadline(lines):
     return values.pop() if len(values) == 1 else ""
 
 
+def end_of_day(due, lines):
+    """只有原声明示 24:00 且归一化后与截止时间相符时，才切回前一天显示。"""
+    if not due.endswith(" 00:00"):
+        return False
+    for line in lines:
+        for stamp in WHEN.finditer(compact(line)):
+            if stamp["hour"] == "24" and int(stamp["minute"] or 0) == 0:
+                try:
+                    if as_deadline(stamp) == due:
+                        return True
+                except ValueError:
+                    continue
+    return False
+
+
 def snippets(lines, pattern, limit=2):
     parts = []
     for line in lines:
@@ -176,11 +254,17 @@ def snippets(lines, pattern, limit=2):
 
 def summarize(row, kind, fetch):
     item = dict(row, kind=kind, fee="待核", team="待核", content="待核",
-                rules="待核", schedule="待核", deadline="")
+                rules="待核", schedule="待核", deadline="", endOfDay=False)
     if kind == "公示":
         item["content"] = "校方已发布公示或结果，请查看原文。"
         return item
     lines = read_body(fetch(row["url"]))
+    if kind == "六级":
+        # 不把四级开报时间、第二批或缴费截止解析为个人六级开报时间。
+        item["content"] = "四、六级报名相关通知。请按本校资格确认、六级批次和缴费要求核对。"
+        item["schedule"] = snippets(
+            lines, r"(?:报名时间|资格信息确认时间|第[一二三]批次).{0,6}\d{1,2}月|面向对象:.*(?:六级|425)", 8)
+        return item
     due = deadline(lines) if kind in ("报名", "变更") else ""
     if due and due[:10] < row["published"]:
         due = ""
@@ -193,9 +277,10 @@ def summarize(row, kind, fetch):
                                 r"笔试|机试|答辩|创作|竞赛内容|比赛内容|赛项设置|大赛设置|自主选题"),
         rules=snippets(lines, r"参赛对象|本科生|全日制|须提交|需提交|不得|禁止|仅限|限报|原创|"
                               r"年龄|专业不限|不限专业|年级限制|参赛资格"),
-        schedule=snippets(lines, r"\d{1,2}月\d{1,2}日|20\d\d[./-]\d{1,2}[./-]\d{1,2}|"
-                                 r"\d+月[上中下]旬|比赛时间|复赛时间|决赛时间|初赛时间", 3),
-        deadline=due,
+        schedule=snippets([line for line in lines if not line.startswith("发布时间")],
+                          r"\d{1,2}月\d{1,2}日|20\d\d[./-]\d{1,2}[./-]\d{1,2}|"
+                          r"\d+月[上中下]旬|比赛时间|复赛时间|决赛时间|初赛时间", 3),
+        deadline=due, endOfDay=end_of_day(due, lines),
     )
     return item
 
@@ -203,58 +288,89 @@ def summarize(row, kind, fetch):
 def sources_from_events(history):
     known = {}
     for event in history["events"] + history.get("extras", []):
-        for ref in [event, *event.get("more", [])]:
-            path = ARTICLE.fullmatch(ref.get("url", ""))
+        for ref in [event, {"url": event.get("schoolUrl")}, *event.get("more", [])]:
+            url = ref.get("url") or ""
+            path = ARTICLE.fullmatch(url)
             if path:
                 known[path[2]] = max(known.get(path[2], ""), path[1])
+            elif SFL_ARTICLE.fullmatch(url):
+                key = SFL_ARTICLE.fullmatch(url)[1]
+                known[key] = max(known.get(key, ""), event.get("published") or FIRST_DAY.isoformat())
     return known
+
+
+def publisher_for(column):
+    if column in COLUMNS:
+        return "教务处"
+    return "校团委" if column.startswith("校团委") else column
+
+
+def refresh_column(column, base, fetch, known, items, last, now):
+    """临时副本隔离各源的增量结果，整列成功才会返回。"""
+    items = items.copy()
+    seen_titles = {(x["published"], compact(x["title"])) for x in items.values()}
+    floor = max(FIRST_DAY, date.fromisoformat(last) - timedelta(days=3)) if last else FIRST_DAY
+    previous = None
+    for n in range(1, 11):
+        suffix = f"_{n}" if column == "外国语学院" else f"index_{n}.shtml"
+        html = fetch(base if n == 1 else base + suffix)
+        rows, more = read_index(html) if column in COLUMNS else read_additional(html, column)
+        if previous == rows:
+            raise ValueError(f"{column} 分页重复")
+        previous = rows
+        if n == 1:
+            head = max(r["published"] for r in rows)
+            if last and head < last:
+                raise ValueError(f"{column} 返回过期页面，保留旧数据")
+        for row in rows:
+            key, stamp = row["id"], row["published"]
+            if date.fromisoformat(stamp) > now.date() + timedelta(days=1):
+                raise ValueError("通知日期异常")
+            kind = classify(row["title"])
+            if not kind or stamp < FIRST_DAY.isoformat() or stamp <= known.get(key, ""):
+                continue
+            if kind == "六级" and column not in COLUMNS:
+                continue
+            prior = items.get(key)
+            if prior and (prior["published"] > stamp or
+                          (prior["published"] == stamp and prior["title"] == row["title"])):
+                continue
+            fingerprint = (stamp, compact(row["title"]))
+            safe_title = WHEN.sub("", compact(row["title"]).replace("名单", ""))
+            if (fingerprint in seen_titles or PRIVATE.search(safe_title)
+                    or re.search(r"同学|等\d*人|身份证|个人信息|^\s*[=+@-]", safe_title)):
+                continue
+            if kind not in ("公示", "六级") and (prior or key in known):
+                kind = "变更"
+            row["publisher"] = publisher_for(column)
+            items[key] = summarize(row, kind, fetch)
+            seen_titles.add(fingerprint)
+        if not more or date.fromisoformat(rows[-1]["published"]) < floor:
+            return items, head
+    raise ValueError(f"{column} 超过增量检查上限，未覆盖旧数据")
 
 
 def collect(fetch, history, old, now):
     known = sources_from_events(history)
-    items = {entry["id"]: entry for entry in old["items"]}
-    seen_titles = {(x["published"], compact(x["title"])) for x in items.values()}
-    heads = {}
-    for column, base in COLUMNS.items():
-        last = old.get("latest", {}).get(column)
-        floor = max(FIRST_DAY, date.fromisoformat(last) - timedelta(days=3)) if last else FIRST_DAY
-        previous = None
-        for n in range(1, 11):
-            rows, more = read_index(fetch(base if n == 1 else base + f"index_{n}.shtml"))
-            if previous == rows:
-                raise ValueError(f"{column} 分页重复")
-            previous = rows
-            if n == 1:
-                heads[column] = max(r["published"] for r in rows)
-                if last and heads[column] < last:
-                    raise ValueError(f"{column} 返回过期页面，保留旧数据")
-            for row in rows:
-                key, stamp = row["id"], row["published"]
-                if date.fromisoformat(stamp) > now.date() + timedelta(days=1):
-                    raise ValueError("通知日期异常")
-                kind = classify(row["title"])
-                if not kind or stamp < FIRST_DAY.isoformat() or stamp <= known.get(key, ""):
-                    continue
-                prior = items.get(key)
-                if prior and (prior["published"] > stamp or
-                              (prior["published"] == stamp and prior["title"] == row["title"])):
-                    continue
-                fingerprint = (stamp, compact(row["title"]))
-                safe_title = WHEN.sub("", compact(row["title"]).replace("名单", ""))
-                if (fingerprint in seen_titles or PRIVATE.search(safe_title)
-                        or re.search(r"同学|等\d*人|身份证|个人信息|^\s*[=+@-]", safe_title)):
-                    continue
-                if kind != "公示" and (prior or key in known):
-                    kind = "变更"
-                items[key] = summarize(row, kind, fetch)
-                seen_titles.add(fingerprint)
-            if not more or date.fromisoformat(rows[-1]["published"]) < floor:
-                break
-        else:
-            raise ValueError(f"{column} 超过增量检查上限，未覆盖旧数据")
+    items = {}
+    for entry in old["items"]:
+        record = entry.copy()
+        record.setdefault("publisher", "教务处")
+        record.setdefault("endOfDay", end_of_day(record.get("deadline", ""), [record.get("schedule", "")]))
+        items[record["id"]] = record
+    heads = old.get("latest", {}).copy()
+    unavailable = []
+    for column, base in {**COLUMNS, **EXTRA_COLUMNS}.items():
+        try:
+            items, heads[column] = refresh_column(column, base, fetch, known, items, heads.get(column), now)
+        except (requests.RequestException, ValueError, OSError, KeyError):
+            if column in COLUMNS:
+                raise
+            unavailable.append(column)
     return {
         "checkedAt": now.isoformat(timespec="seconds"),
         "latest": heads,
+        "unavailable": unavailable,
         "items": sorted(items.values(), key=lambda x: (x["published"], x["id"]), reverse=True),
     }
 
@@ -264,7 +380,7 @@ def update(folder, fetch, now):
     old = json.loads(feed.read_text("utf-8")) if feed.exists() else {"items": []}
     history = json.loads((folder / "year.json").read_text("utf-8"))
     result = collect(fetch, history, old, now)
-    # 两个栏目和所需详情全部成功后才替换原文件，网络失败不更新时间。
+    # 教务处两个主栏目成功才替换。补充源故障时保留该栏旧数据和上次文章日期。
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=folder,
                                      delete=False, suffix=".tmp") as tmp:
         json.dump(result, tmp, ensure_ascii=False, indent=2)
@@ -288,7 +404,8 @@ def main():
             return response.content.decode("utf-8")
 
         result = update(ROOT, fetch, datetime.now(BEIJING))
-        print(result["checkedAt"], result["latest"], "保留通知", len(result["items"]))
+        print(result["checkedAt"], result["latest"], "保留通知", len(result["items"]),
+              "未读到", result["unavailable"])
 
 
 if __name__ == "__main__":

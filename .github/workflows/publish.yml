@@ -30,7 +30,7 @@ jobs:
           python -m unittest -v
           node --check app.js
           node test_year.cjs
-      - name: Check both public columns
+      - name: Update campus notices from nine public columns
         id: sync
         continue-on-error: true
         run: python sync.py
@@ -47,7 +47,7 @@ jobs:
       - name: Stage only public site files
         run: |
           mkdir _public
-          cp index.html app.js style.css mark.svg ridge.svg year.json feed.json calendar.xlsx _public/
+          cp index.html app.js style.css mark.svg ridge.svg year.json feed.json calendar.xlsx study.ics _public/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _public

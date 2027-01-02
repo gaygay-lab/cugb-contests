@@ -46,6 +46,58 @@ BODY = detail(
 
 
 class Extraction(unittest.TestCase):
+    def test_new_notice_families(self):
+        self.assertEqual(sync.classify("关于开展2026年校园网络文化节的通知"), "报名")
+        self.assertEqual(sync.classify("关于举办中国地质大学（北京）第一届大学生超算竞赛的通知"), "报名")
+        self.assertEqual(sync.classify("关于举办我校第九届“绿色+”大学生创意大赛的通知"), "报名")
+        self.assertEqual(sync.classify("关于2027年春季学期本科生选课的通知"), None)
+        self.assertEqual(sync.classify("关于2027年上半年全国大学英语四、六级考试报名工作的通知"), "六级")
+        self.assertEqual(sync.classify("CET-6报考资格确认及补报"), "六级")
+        self.assertEqual(sync.classify("全国大学英语四、六级考试考风考纪"), None)
+
+    def test_origin_clock_or_date_without_time(self):
+        cases = [
+            ("2027年1月4日晚上24:00", "2027-01-05 00:00", True),
+            ("2027年1月5日0点", "2027-01-05 00:00", False),
+            ("2027年1月5日", "2027-01-05", False),
+            ("2027年1月5日18时", "2027-01-05 18:00", False),
+        ]
+        for text, due, eod in cases:
+            result = sync.summarize(NEW, "报名", lambda _: detail("报名时间截止到" + text))
+            self.assertEqual((result["deadline"], result["endOfDay"]), (due, eod))
+        no_due = sync.summarize(NEW, "报名", lambda _: detail("初赛：2026年12月31日-2027年1月7日。"))
+        self.assertEqual(no_due["deadline"], "")
+        self.assertIn("1月7日", no_due["schedule"])
+
+    def test_school_templates(self):
+        for column, path in [
+            ("学工部", "/xgb/c/2026-12-18/100001.shtml"),
+            ("经济管理学院", "/c/2026-12-18/100001.shtml"),
+            ("工程技术学院", "/c/2026-12-18/100001.shtml"),
+            ("人工智能学院", "/c/2026-12-18/100001.shtml")
+        ]:
+            html = f'''<div class="list_content"><div class="list_i_r">
+                <a class="p1" href="{path}">{TITLE}</a><a class="p2" href="{path}">重复的摘要</a>
+                <p>2026-12-18</p></div></div><a href="index_2.shtml">下一页</a>'''
+            rows, more = sync.read_additional(html, column)
+            self.assertTrue(more)
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["title"], TITLE)
+            self.assertEqual(rows[0]["url"], sync.urljoin(sync.EXTRA_COLUMNS[column], path))
+            with self.assertRaises(ValueError):
+                sync.read_additional(html.replace(path, "https://example.org/123"), column)
+        league = f'''<ul class="list-ul"><li class="list-li">
+            <span class="list-li-date">2026-12-18</span>
+            <a href="/twx/c/2026-12-18/100001.shtml">{TITLE}</a></li></ul>'''
+        self.assertEqual(sync.read_additional(league, "校团委校级组织")[0][0]["id"], "100001")
+        foreign = f'''<ul class="m-list4"><li><a class="con" href="/tzgg/12345.jhtml">
+            <div class="date"><span>2027-02</span><b>2</b></div><div class="txt"><h3>{TITLE}</h3>
+            </div></a></li></ul>'''
+        self.assertEqual(sync.read_additional(foreign, "外国语学院")[0][0]["published"], "2027-02-02")
+        for cls in ["detail_cont", "detail-content", "m-txt2"]:
+            body = f'<div class="{cls}"><div class="txt"><p>只读取公开正文。</p></div></div>'
+            self.assertEqual(sync.read_body(body), ["只读取公开正文"])
+
     def test_index_and_types(self):
         self.assertEqual(sync.read_index(index(NEW)), ([NEW], False))
         for k, titles in {
@@ -119,6 +171,48 @@ class Incremental(unittest.TestCase):
 
     def refresh(self):
         return sync.update(self.folder, self.pages.__getitem__, NOW)
+
+    def test_optional_feeds_and_partial_outage(self):
+        base = sync.EXTRA_COLUMNS["学工部"]
+        url = "https://bm.cugb.edu.cn/xgb/c/2026-12-19/123321.shtml"
+        self.pages[base] = f'''<div class="list_content"><div class="list_i_r">
+            <a class="p1" href="{url}">关于开展2026年校园网络文化节的通知</a>
+            <p class="pubdate">2026-12-19</p></div></div>'''
+        self.pages[url] = '<div class="detail_cont"><p>活动时间：即日起至2027年2月18日。</p></div>'
+        result = self.refresh()
+        self.assertNotIn("学工部", result["unavailable"])
+        self.assertIn("校团委", result["unavailable"])
+        self.assertEqual(result["latest"]["学工部"], "2026-12-19")
+        self.assertEqual(result["items"][0]["publisher"], "学工部")
+        self.assertIn("2027年2月18日", result["items"][0]["schedule"])
+        self.assertEqual(result["items"][0]["deadline"], "")
+        self.pages[base] = "<html>暂时故障</html>"
+        fallback = self.refresh()
+        self.assertIn("学工部", fallback["unavailable"])
+        self.assertEqual(fallback["latest"], result["latest"])
+        self.assertEqual(fallback["items"], result["items"])
+
+    def test_cet_is_not_a_contest(self):
+        row = source("200002", "2026-12-20", "2027年上半年全国大学英语四、六级考试报名工作通知")
+        self.pages[STUDENTS] = index(row)
+        self.pages[CONTESTS] = index(OLD)
+        self.pages[row["url"]] = detail("六级报名时间：3月中旬。第二批次：3月下旬。")
+        item = self.refresh()["items"][0]
+        self.assertEqual(item["publisher"], "教务处")
+        self.assertEqual(item["kind"], "六级")
+        self.assertIn("第二批次", item["schedule"])
+        self.assertEqual(item["deadline"], "")
+
+    def test_old_feed_migration(self):
+        old = dict(NEW, kind="报名", deadline="2027-01-05 00:00", schedule="报名到2027年1月4日晚上24:00")
+        self.feed.write_text(json.dumps({"items": [old]}), encoding="utf-8")
+        item = self.refresh()["items"][0]
+        self.assertIs(item["endOfDay"], True)
+        self.assertEqual(item["publisher"], "教务处")
+
+    def test_school_url_prevents_republishing_curated_entry(self):
+        history = {"events": [{"schoolUrl": NEW["url"], "url": "https://example.org/"}]}
+        self.assertEqual(sync.sources_from_events(history), {"100001": "2026-12-18"})
 
     def test_initial_duplicate_then_stable(self):
         result = self.refresh()

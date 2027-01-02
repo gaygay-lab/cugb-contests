@@ -10,7 +10,7 @@
       "source": "校方",
       "month": 1,
       "deadline": "2027-01-04 12:00",
-      "dueType": "报名及初赛交件",
+      "dueType": "校内报名及交件",
       "team": "在籍本科生，每队至多3人，指导教师1人。",
       "fee": "通知未注明",
       "content": "从第40届 IYPT 题目中选题，做实验并用图片或视频等说明。复赛展示8分钟、问答6分钟、点评1分钟。",
@@ -36,7 +36,153 @@
       "solo": false,
       "keywords": [
         "物理学术竞赛"
-      ]
+      ],
+      "schoolUrl": "https://jwc.cugb.edu.cn/c/2026-11-27/863228.shtml",
+      "schoolTitle": "关于举办我校2027年大学生物理学术竞赛的通知",
+      "schoolLevel": "校级比赛",
+      "schoolDate": "2026-11-27",
+      "publisher": "教务处"
+    },
+    {
+      "id": "w846511",
+      "name": "第二十一届结构设计大赛 B 组",
+      "scope": "校内",
+      "category": "工程实践",
+      "stage": "已公布",
+      "source": "校方",
+      "month": 1,
+      "deadline": "2027-01-04",
+      "dueType": "校内报名 24:00",
+      "team": "本科生、研究生3人一队，每人限1队，每队限1题1件。",
+      "fee": "通知未注明",
+      "content": "桥梁方向做水库道路改移桥梁设计，房屋方向做中国传统文化展示与交流中心设计。",
+      "rules": "队长登录学科竞赛管理系统，选择第二十一届结构设计大赛 B 组，加入对应方向的群。作品须独立设计制作。",
+      "schedule": "以报名条款为准，1月4日24:00截止，即1月5日零点。时间表的部分年份有误，培训时间需核实。1月下旬线上中期答辩，3月上旬决赛答辩。",
+      "prep": "先确定桥梁或房屋方向，组齐3人，再读对应赛题和材料要求。",
+      "url": "https://jwc.cugb.edu.cn/c/2026-12-21/864443.shtml",
+      "focus": "",
+      "more": [
+        {
+          "title": "桥梁方向赛题",
+          "url": "https://www.kdocs.cn/l/ctZ9hAuX8U9K"
+        },
+        {
+          "title": "房屋方向赛题",
+          "url": "https://www.kdocs.cn/l/crdiQQebUCtU"
+        }
+      ],
+      "slots": [],
+      "submissions": [],
+      "solo": false,
+      "keywords": [
+        "结构设计大赛B组",
+        "结构设计大赛（B组）"
+      ],
+      "schoolUrl": "https://jwc.cugb.edu.cn/c/2026-12-21/864443.shtml",
+      "schoolTitle": "关于我校举办第二十一届结构设计大赛B组的通知",
+      "schoolLevel": "校级比赛",
+      "endOfDay": true,
+      "schoolNote": "按校方正文报名条款显示1月4日24:00。",
+      "schoolDate": "2026-12-21",
+      "publisher": "教务处",
+      "deadlineDisplay": "1月4日 24:00"
+    },
+    {
+      "id": "mcm",
+      "name": "美国大学生数学建模竞赛（MCM/ICM）",
+      "scope": "其他",
+      "category": "数理基础",
+      "stage": "已公布",
+      "source": "校方",
+      "month": 1,
+      "deadline": "2027-01-05",
+      "dueType": "校内报名截止",
+      "team": "本校3人组队。原则上至少2人有建模比赛、数学模型课程或相关假期培训经历。",
+      "fee": "组委会100美元/队，地大通知未载个人分摊或报销办法。",
+      "content": "小组限时解决一道建模问题并完成英文报告。",
+      "rules": "先在信息门户的学科竞赛管理系统组队报名，按校通知入群、参加集训，准备信用卡。六题任选一题，交英文论文。",
+      "schedule": "校内1月5日截止，未给时刻。组委会注册1月29日04:00前。北京时间1月29日06:00开赛，2月2日09:00停笔，10:00前交报告。",
+      "prep": "提前安排三人分工并完成一次模拟，预留连续四天。",
+      "url": "https://jwc.cugb.edu.cn/c/2026-12-27/864824.shtml",
+      "focus": "",
+      "more": [
+        {
+          "title": "主办方规则",
+          "url": "https://contest.comap.com/undergraduate/contests/mcm/instructions.php"
+        }
+      ],
+      "slots": [
+        {
+          "label": "连续比赛",
+          "start": "2027-01-29 06:00",
+          "end": "2027-02-02 09:00"
+        }
+      ],
+      "submissions": [
+        {
+          "label": "组委会注册截止（由指导人办理）",
+          "date": "2027-01-29 04:00"
+        },
+        {
+          "label": "提交报告",
+          "date": "2027-02-02 10:00"
+        }
+      ],
+      "solo": false,
+      "keywords": [
+        "美国大学生数学建模"
+      ],
+      "schoolUrl": "https://jwc.cugb.edu.cn/c/2026-12-27/864824.shtml",
+      "schoolTitle": "2027年美国大学生数学建模竞赛报名通知",
+      "schoolLevel": "学校组织",
+      "schoolNote": "地大校内报名比国际系统注册更早，请先办校内报名。",
+      "schoolDate": "2026-12-27",
+      "publisher": "教务处"
+    },
+    {
+      "id": "hpc",
+      "name": "第一届大学生超算竞赛",
+      "category": "信息技术",
+      "stage": "已公布",
+      "month": 1,
+      "deadline": "",
+      "dueType": "未列报名截止",
+      "team": "全校各专业注册本科生，大一至大四，个人赛。",
+      "fee": "通知未注明",
+      "content": "PTA 上机，初赛与决赛各47题。决赛可用 C/C++、Java 或 Python，时长4小时。",
+      "rules": "通过公告中的校超算队招新群报名。初赛线上，决赛科研楼机房；决赛禁带资料、上网查询及作弊。",
+      "schedule": "1月7日为线上初赛结束日，报名截止时间未单列。入围者1月9日线下决赛，具体时刻待通知。",
+      "prep": "初赛已经开始，先确认能否补报并及时完成 PTA 题目。",
+      "url": "https://jwc.cugb.edu.cn/c/2026-12-27/864821.shtml",
+      "focus": "编程",
+      "more": [],
+      "slots": [
+        {
+          "start": "2027-01-09",
+          "end": "",
+          "label": "入围后机房决赛"
+        }
+      ],
+      "submissions": [
+        {
+          "label": "线上初赛结束（非报名截止）",
+          "date": "2027-01-07"
+        }
+      ],
+      "solo": true,
+      "keywords": [
+        "超算竞赛"
+      ],
+      "milestone": "2027-01-07",
+      "milestoneType": "初赛结束",
+      "schoolUrl": "https://jwc.cugb.edu.cn/c/2026-12-27/864821.shtml",
+      "schoolTitle": "关于举办中国地质大学（北京）第一届大学生超算竞赛的通知",
+      "schoolLevel": "校级比赛",
+      "source": "校方",
+      "scope": "校内",
+      "schoolNote": "只给出初赛和决赛日期，未公布报名截止时刻。",
+      "schoolDate": "2026-12-27",
+      "publisher": "教务处"
     },
     {
       "id": "biology",
@@ -47,7 +193,7 @@
       "source": "校方",
       "month": 1,
       "deadline": "2027-01-15",
-      "dueType": "网报截止",
+      "dueType": "网报 24:00",
       "team": "本科生≤5人，导师1–2人",
       "fee": "400元/队",
       "content": "科学探究方向，提交综述、设计和研究记录。",
@@ -85,7 +231,58 @@
       "keywords": [
         "生物学实验设计",
         "生物学竞赛"
-      ]
+      ],
+      "schoolUrl": "https://jwc.cugb.edu.cn/c/2026-12-03/863658.shtml",
+      "schoolTitle": "关于组织参加第十三届北京市大学生生物学竞赛的通知",
+      "schoolLevel": "学校组织",
+      "endOfDay": true,
+      "schoolDate": "2026-12-03",
+      "publisher": "教务处"
+    },
+    {
+      "id": "sky",
+      "name": "好创意 · 天空盒游戏叙事专项",
+      "category": "艺术设计",
+      "stage": "已公布",
+      "month": 1,
+      "deadline": "2027-01-20 17:00",
+      "dueType": "主办方延期截稿",
+      "team": "个人或至多3人。校通知范围较宽，组委会列设计、动画等相关专业在校生，其他专业先确认资格。",
+      "fee": "免费",
+      "content": "以怀旧叙事为主题，从角色原画、场景建模、动作、特效、交互、衍生品或游戏设计中选方向。",
+      "rules": "官网先存证再投匿名原创稿，附100–200字说明。直评国赛，一稿一类。简章对件数表述不一，超过每类10件前先核实。",
+      "schedule": "组委会已将截稿延期至1月20日17:00。地大原文日期为延期前时间，请核对延期公告。",
+      "prep": "先确认专业资格，再为一件旧物设计游戏交互流程，保留源文件和素材授权。",
+      "url": "https://jwc.cugb.edu.cn/c/2026-09-15/857360.shtml",
+      "focus": "游戏与AI",
+      "more": [
+        {
+          "url": "https://www.cdec.org.cn/articleDetail/2566",
+          "title": "主办方延期公告"
+        },
+        {
+          "url": "https://www.cdec.org.cn/articleDetail/2521",
+          "title": "主办方参赛资格"
+        },
+        {
+          "url": "https://storage.cdec.org.cn/hcy/2026/10/20261007151432826-Mj6c.pdf",
+          "title": "第二期简章与费用"
+        }
+      ],
+      "slots": [],
+      "submissions": [],
+      "solo": true,
+      "keywords": [
+        "天空盒"
+      ],
+      "schoolNote": "学校已发布征集通知，主办方后续调整截止日期。",
+      "schoolUrl": "https://jwc.cugb.edu.cn/c/2026-09-15/857360.shtml",
+      "schoolTitle": "关于组织参加第20届中国好创意暨全国数字艺术设计大赛 \"天空盒—游戏叙事性创新设计专项赛\"的通知",
+      "schoolLevel": "学校组织",
+      "source": "校方",
+      "scope": "其他",
+      "schoolDate": "2026-09-15",
+      "publisher": "教务处"
     },
     {
       "id": "three",
@@ -97,22 +294,43 @@
       "month": 1,
       "deadline": "2027-01-20",
       "dueType": "全国平台团队注册",
-      "team": "学生3–5人，队长1人",
-      "fee": "校内费用待核",
+      "team": "3–5名学生，含1名队长。可跨校，随队长所在校参赛。",
+      "fee": "免费，差旅和制作成本另计",
       "content": "围绕真实电子商务问题提出产品、服务和运营方案。",
-      "rules": "先在官网注册个人账号并通过规则测试。队长组队，等学校审核，校内时间另核。",
-      "schedule": "1月20日全国团队注册截止。校赛窗口3月1日至4月10日，地大选拔安排待发。",
-      "prep": "先做3次需求访谈，再确定队员分工和可验证的产品指标。",
+      "rules": "全员注册、完成规则测试，队长组队，学校审核。每人最多报两类，各限1个不同项目。首次参赛项目在赛事期间不能另参加公开比赛，迭代项目须交差异材料。",
+      "schedule": "全国平台1月20日截止，校方审核至3月1日。统一校赛窗口3月1日–4月10日，地大当届公开通知尚未查到。",
+      "prep": "大创A类和三创赛分别管理。先核实本校审核入口，确定报告分工，保留过程证据。",
       "url": "https://www.3chuang.net/",
       "focus": "",
-      "more": [],
+      "more": [
+        {
+          "title": "第十七届报名通知 PDF",
+          "url": "https://jwb.bnuzh.edu.cn/docs/2026-11/f65cf0253f3548fca473003959b6f3dd.pdf"
+        },
+        {
+          "title": "第十七届竞赛规则 PDF",
+          "url": "https://jwb.bnuzh.edu.cn/docs/2026-11/f5baa6537037495b95bf8080cdcaca9d.pdf"
+        },
+        {
+          "title": "地大大创申报要求",
+          "url": "https://jwc.cugb.edu.cn/c/2026-11-24/862794.shtml"
+        },
+        {
+          "title": "双创实践课程学时说明",
+          "url": "https://bm.cugb.edu.cn/xgb/c/2026-10-23/859739.shtml"
+        }
+      ],
       "slots": [],
       "submissions": [],
       "solo": false,
       "keywords": [
         "三创赛",
         "电子商务“创新"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知",
+      "schoolNote": "校方学时说明列有三创赛，但未查到本届地大报名公告。先核对校赛管理员审核安排。"
     },
     {
       "id": "s5",
@@ -153,44 +371,194 @@
       "keywords": [
         "百度S5",
         "百度AI互动"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知",
+      "schoolNote": "百度 S5 专项以主办方为准，另一个专项的校方通知不能通用。"
     },
     {
-      "id": "mcm",
-      "name": "美国大学生数学建模竞赛 MCM/ICM",
-      "scope": "其他",
-      "category": "数理基础",
+      "id": "renew",
+      "name": "中国中车杯 · 产业赛道已报名交件",
+      "category": "工程实践",
       "stage": "已公布",
-      "source": "主办方",
       "month": 1,
-      "deadline": "2027-01-29 04:00",
-      "dueType": "组委会注册截止",
-      "team": "同校≤3名本科生，由指导人注册",
-      "fee": "100美元/队",
-      "content": "小组限时解决一道建模问题并完成英文报告。",
-      "rules": "以组委会美东标准时间换算为北京时间。先核实校内报名与选拔，不能等到官网最后一刻。",
-      "schedule": "1月29日06:00开赛，2月2日09:00停笔，10:00前交报告。覆盖1月31日交件高峰。",
-      "prep": "提前安排三人分工并完成一次模拟，预留连续四天。",
-      "url": "https://contest.comap.com/undergraduate/contests/mcm/instructions.php",
+      "deadline": "2027-01-31",
+      "dueType": "交说明书截止",
+      "team": "已完成产业赛道报名的参赛队，资格详见分赛道附件。",
+      "fee": "通知未注明",
+      "content": "可做可再生能源实物、模型、软件、实验或社会调研报告，另有产业赛道。",
+      "rules": "仅供已完成产业赛道报名的队伍跟踪。按通知附件准备说明书，核对签章和附件格式。",
+      "schedule": "产业赛道1月31日前交说明书。1–2月初评，3–4月决赛时间待定。未开放新报名。",
+      "prep": "已报名者先办签章，独立复核节能量计算、对照条件和图表。",
+      "url": "https://jwc.cugb.edu.cn/c/2026-11-05/860935.shtml",
       "focus": "",
-      "more": [],
-      "slots": [
+      "more": [
         {
-          "label": "连续比赛",
-          "start": "2027-01-29 06:00",
-          "end": "2027-02-02 09:00"
+          "url": "https://jingsai.creac.org.cn/index/view/112.html",
+          "title": "主办方通知及细则"
+        },
+        {
+          "url": "https://jwc.cugb.edu.cn/upload/resources/file/2026/11/05/318395.zip",
+          "title": "校方转发细则和产业赛道须知"
         }
       ],
+      "slots": [],
+      "submissions": [],
+      "solo": false,
+      "keywords": [
+        "中车杯"
+      ],
+      "registeredOnly": true,
+      "schoolUrl": "https://jwc.cugb.edu.cn/c/2026-11-05/860935.shtml",
+      "schoolTitle": "关于举办“中国中车杯”第九届全国大学生可再生能源优秀科技作品竞赛的通知",
+      "schoolLevel": "学校组织",
+      "source": "校方",
+      "scope": "其他",
+      "schoolDate": "2026-11-05",
+      "publisher": "教务处"
+    },
+    {
+      "id": "netfest",
+      "name": "校园网络文化节 · 8类作品征集",
+      "category": "艺术设计",
+      "stage": "已公布",
+      "month": 1,
+      "deadline": "",
+      "dueType": "学院收件日待核",
+      "team": "全体全日制在校生。数智新技艺≤4人、导师≤2人。网创梦工厂H5≤5人、导师≤1人。",
+      "fee": "通知未注明",
+      "content": "涵盖数智新技艺、网创梦工厂、校园好声音等8类。数智方向可提交智能体、AI工具和自研应用。",
+      "rules": "按附件要求发布并保留传播证据。作品及附件二报名表压缩交学院。通常禁止AI直接生成或占主体，数智新技艺等例外，仍须标注、填报、留存。",
+      "schedule": "校内活动截至2月18日，学院收件可更早。2月19日17:00是学院向学校汇总报送的期限。",
+      "prep": "先向学院核对收件人和截止。检查公开发表、使用授权和话题要求。",
+      "url": "https://bm.cugb.edu.cn/xgb/c/2026-12-21/864427.shtml",
+      "focus": "游戏与AI",
+      "more": [
+        {
+          "title": "各赛道要求",
+          "url": "https://bm.cugb.edu.cn/xgb/upload/resources/file/2026/12/21/321973.docx"
+        },
+        {
+          "title": "报名信息表",
+          "url": "https://bm.cugb.edu.cn/xgb/upload/resources/file/2026/12/21/321974.docx"
+        },
+        {
+          "title": "学院推荐名额",
+          "url": "https://bm.cugb.edu.cn/xgb/upload/resources/file/2026/12/21/321975.docx"
+        },
+        {
+          "title": "学院汇总表",
+          "url": "https://bm.cugb.edu.cn/xgb/upload/resources/file/2026/12/21/321976.docx"
+        },
+        {
+          "title": "创作指引",
+          "url": "https://bm.cugb.edu.cn/xgb/upload/resources/file/2026/12/21/321977.docx"
+        }
+      ],
+      "slots": [],
       "submissions": [
         {
-          "label": "提交报告",
-          "date": "2027-02-02 10:00"
+          "label": "校内活动截止（学院可能更早）",
+          "date": "2027-02-18"
         }
       ],
       "solo": false,
       "keywords": [
-        "美国大学生数学建模"
-      ]
+        "网络文化节"
+      ],
+      "milestone": "2027-02-18",
+      "milestoneType": "活动截止",
+      "schoolUrl": "https://bm.cugb.edu.cn/xgb/c/2026-12-21/864427.shtml",
+      "schoolTitle": "关于举办校园网络文化节的通知",
+      "schoolLevel": "校级比赛",
+      "source": "校方",
+      "scope": "校内",
+      "schoolNote": "学工部校级征集通知，具体收件时间以学院为准。",
+      "schoolDate": "2026-12-21",
+      "publisher": "党委学生工作部"
+    },
+    {
+      "id": "green",
+      "name": "第九届“绿色+”大学生创意大赛",
+      "category": "创新创业",
+      "stage": "已公布",
+      "month": 1,
+      "deadline": "2027-03-01",
+      "dueType": "报名截止",
+      "team": "全校本研不限专业。每队至多5名学生、2名导师。未写最低人数，单人先确认。",
+      "fee": "通知未注明",
+      "content": "围绕绿色、循环、可持续发展，选择科技创新、商业或红色专项。准备3–5分钟普通话脱稿展示。",
+      "rules": "系统报名、邮件交材料、加入通知群。每人限负责1队、总参与不超过2队。须交报名表、答辩PPT及对应类别的项目材料。",
+      "schedule": "3月1日报名截止，未写具体钟点或单独交件期限。3月2–9日线上初评，复赛与决赛均在3月线下答辩，时间地点另行通知。",
+      "prep": "先查评分细则。内容40分、创意40分、表达20分。系统不选指导教师，报名表按原件填写，盖章要求先向承办方核实。",
+      "url": "https://jwc.cugb.edu.cn/c/2026-12-28/864837.shtml",
+      "focus": "",
+      "more": [
+        {
+          "title": "附件一 · 官方评分细则 DOCX",
+          "url": "https://jwc.cugb.edu.cn/upload/resources/file/2026/12/28/322278.docx"
+        },
+        {
+          "title": "附件二 · 官方报名表 DOCX",
+          "url": "https://jwc.cugb.edu.cn/upload/resources/file/2026/12/28/322279.docx"
+        },
+        {
+          "title": "劳动教育与双创实践学时说明",
+          "url": "https://bm.cugb.edu.cn/xgb/c/2026-10-23/859739.shtml"
+        }
+      ],
+      "slots": [],
+      "submissions": [],
+      "solo": false,
+      "keywords": [
+        "绿色+",
+        "绿色＋"
+      ],
+      "schoolUrl": "https://jwc.cugb.edu.cn/c/2026-12-28/864837.shtml",
+      "schoolTitle": "关于举办我校第九届“绿色+”大学生创意大赛的通知",
+      "schoolLevel": "校级比赛",
+      "source": "校方",
+      "scope": "校内",
+      "schoolNote": "校内评奖。实践系统报名、按类别邮件交件，后续安排见通知群。",
+      "schoolDate": "2026-12-28",
+      "publisher": "教务处"
+    },
+    {
+      "id": "huacan",
+      "name": "华灿奖 · 定向主题赛道",
+      "category": "艺术设计",
+      "stage": "已公布",
+      "month": 1,
+      "deadline": "2027-03-05 17:00",
+      "dueType": "报名及交件",
+      "team": "本校在籍学生，年龄不超过45周岁。个人或至多5人，导师至多2人。",
+      "fee": "免费",
+      "content": "16个定向主题，含AI赋能设计、校园文化、品牌与文创等。直接进总决赛评审。",
+      "rules": "可个人或组队，定向主题作品数量不限。官网提交匿名原创作品，不可修改，学校意见签章请提前办理。",
+      "schedule": "只收录仍可提交的定向主题，3月5日17:00截止，3–4月总决赛。",
+      "prep": "确定命题后先查具体格式和授权条款。",
+      "url": "https://jwc.cugb.edu.cn/c/2026-11-25/863039.shtml",
+      "focus": "游戏与AI",
+      "more": [
+        {
+          "url": "https://jwc.cugb.edu.cn/upload/resources/file/2026/11/25/320400.pdf",
+          "title": "定向主题任务书"
+        }
+      ],
+      "slots": [],
+      "submissions": [],
+      "solo": true,
+      "keywords": [
+        "华灿奖"
+      ],
+      "schoolUrl": "https://jwc.cugb.edu.cn/c/2026-11-25/863039.shtml",
+      "schoolTitle": "关于组织参加2026新锐设计竞赛·华灿奖的通知",
+      "schoolLevel": "学校组织",
+      "source": "校方",
+      "scope": "其他",
+      "schoolDate": "2026-11-25",
+      "publisher": "教务处"
     },
     {
       "id": "pta",
@@ -241,7 +609,11 @@
       "keywords": [
         "天梯赛普及",
         "天梯赛个人"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知",
+      "schoolNote": "个人普及赛有全国报名入口。地大校选及统一报名另行确认。"
     },
     {
       "id": "ptaAI",
@@ -288,7 +660,43 @@
       "keywords": [
         "天梯赛AI",
         "AI辅助编程赛"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
+    },
+    {
+      "id": "estate",
+      "name": "第四届不动产估价技能大赛 · 已报名交件",
+      "category": "经管商赛",
+      "stage": "已公布",
+      "month": 3,
+      "deadline": "2027-03-10",
+      "dueType": "交件 24:00",
+      "team": "公共管理、经管、矿产资源经济等相关专业本科生，团队至多4人，原则上1名本院导师。",
+      "fee": "通知未注明",
+      "content": "可评估房地产、绿地、矿业权或生态损害补偿价值，考查价值估算、风险和可持续性。",
+      "rules": "仅适用于前期已报名的队伍，按原文邮件提交完整估价作品。已在其他比赛获奖的作品勿重复选送。",
+      "schedule": "3月10日24:00交作品，校内比赛暂定3月下旬。未开放新报名。",
+      "prep": "已报名者寒假选一处有公开交易记录的样本，核实数据来源，比较两种估价方法。",
+      "url": "https://jwc.cugb.edu.cn/c/2026-10-29/860302.shtml",
+      "focus": "",
+      "more": [],
+      "slots": [],
+      "submissions": [],
+      "solo": false,
+      "keywords": [
+        "第四届大学生不动产估价"
+      ],
+      "endOfDay": true,
+      "registeredOnly": true,
+      "schoolUrl": "https://jwc.cugb.edu.cn/c/2026-10-29/860302.shtml",
+      "schoolTitle": "关于举办“大地盛业杯” 中国地质大学（北京）第四届大学生不动产估价技能大赛的通知",
+      "schoolLevel": "校级比赛",
+      "source": "校方",
+      "scope": "校内",
+      "schoolDate": "2026-10-29",
+      "publisher": "教务处"
     },
     {
       "id": "ptaTeam",
@@ -339,7 +747,10 @@
       "solo": false,
       "keywords": [
         "团体程序设计天梯赛独立"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "neccs",
@@ -355,7 +766,7 @@
       "fee": "地大收费待核",
       "content": "英语综合能力笔试及听力。与英语演讲分开备赛。",
       "rules": "等地大开放对应报名入口后选择本校，不要使用其他院校的报名入口。",
-      "schedule": "全国初赛4月18日9:00–11:00，决赛笔试5月16日9:00–11:00。地大考场与报名安排待发。",
+      "schedule": "组委会初赛4月18日9:00–11:00，决赛笔试5月16日9:00–11:00。本校报名时间、费用与考场待学校发布。",
       "prep": "用一套听力加笔试做120分钟模拟。若参加天梯独立赛，需安排连续两天的考试。",
       "url": "https://www.chinaneccs.cn/",
       "focus": "",
@@ -381,7 +792,10 @@
       "solo": true,
       "keywords": [
         "全国大学生英语竞赛"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "lv",
@@ -417,7 +831,12 @@
       "keywords": [
         "蓝桥杯",
         "视觉艺术设计"
-      ]
+      ],
+      "schoolUrl": "https://jwc.cugb.edu.cn/c/2026-11-03/860350.shtml",
+      "schoolTitle": "关于组织参加第十八届蓝桥杯全国大学生软件和信息技术大赛的通知",
+      "schoolLevel": "学校组织",
+      "schoolDate": "2026-11-03",
+      "publisher": "教务处"
     },
     {
       "id": "ld",
@@ -453,7 +872,13 @@
       "keywords": [
         "蓝桥杯",
         "数字科技应用创新"
-      ]
+      ],
+      "schoolUrl": "https://jwc.cugb.edu.cn/c/2026-11-03/860350.shtml",
+      "schoolTitle": "关于组织参加第十八届蓝桥杯全国大学生软件和信息技术大赛的通知",
+      "schoolLevel": "学校组织",
+      "schoolNote": "地大综合通知的赛事附件覆盖此赛项，报名费和节点另核对组委会分项文件。",
+      "schoolDate": "2026-11-03",
+      "publisher": "教务处"
     },
     {
       "id": "lm",
@@ -489,7 +914,13 @@
       "keywords": [
         "蓝桥杯",
         "智能装备数字化建模"
-      ]
+      ],
+      "schoolUrl": "https://jwc.cugb.edu.cn/c/2026-11-03/860350.shtml",
+      "schoolTitle": "关于组织参加第十八届蓝桥杯全国大学生软件和信息技术大赛的通知",
+      "schoolLevel": "学校组织",
+      "schoolNote": "地大综合通知的赛事附件覆盖此赛项，报名费和节点另核对组委会分项文件。",
+      "schoolDate": "2026-11-03",
+      "publisher": "教务处"
     },
     {
       "id": "idea",
@@ -521,7 +952,12 @@
       "keywords": [
         "奇思妙想",
         "生物学竞赛"
-      ]
+      ],
+      "schoolUrl": "https://jwc.cugb.edu.cn/c/2026-12-03/863658.shtml",
+      "schoolTitle": "关于组织参加第十三届北京市大学生生物学竞赛的通知",
+      "schoolLevel": "校级比赛",
+      "schoolDate": "2026-12-03",
+      "publisher": "教务处"
     },
     {
       "id": "sci",
@@ -557,7 +993,10 @@
       "keywords": [
         "好创意",
         "创艺科普"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "mocap",
@@ -584,7 +1023,10 @@
       "keywords": [
         "数字造梦",
         "青瞳视觉"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w842985",
@@ -596,7 +1038,7 @@
       "month": 1,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "个人编程选拔，关注是否有线上资格赛及现场赛。",
       "rules": "全国普及赛可以个人参加，校内选拔另等学校通知。优先练不依赖AI的解题。",
@@ -612,7 +1054,10 @@
         "程序设计天梯赛",
         "天梯赛校内",
         "天梯赛选拔"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w842991",
@@ -624,7 +1069,7 @@
       "month": 1,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "原创文学作品",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -638,33 +1083,48 @@
       "solo": false,
       "keywords": [
         "创意写作"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
-      "id": "w846511",
-      "name": "结构设计大赛",
+      "id": "challenge",
+      "name": "挑战杯大学生课外学术科技作品竞赛",
       "scope": "校内",
-      "category": "工程实践",
+      "category": "创新创业",
       "stage": "待通知",
       "source": "关注入口",
       "month": 1,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
-      "content": "模型设计、受力与加载测试",
-      "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
-      "schedule": "建议从1月开始查通知。具体日期待公布。",
-      "prep": "练一个低成本结构，记下承载与失效位置。",
-      "url": "https://jwc.cugb.edu.cn/xszq/",
+      "content": "关注校内遴选与院系推荐，提前整理研究过程和成果归属。",
+      "rules": "当届校内组织方式、限额及资格待学校通知。",
+      "schedule": "建议1月起查校内通知，月份仅是关注建议。",
+      "prep": "关注校内遴选与院系推荐，提前整理研究过程和成果归属。",
+      "url": "https://bm.cugb.edu.cn/xgb/tzgg/",
       "focus": "",
-      "more": [],
+      "more": [
+        {
+          "title": "教务处学生专区",
+          "url": "https://jwc.cugb.edu.cn/xszq/"
+        },
+        {
+          "title": "双创实践课程学时说明",
+          "url": "https://bm.cugb.edu.cn/xgb/c/2026-10-23/859739.shtml"
+        }
+      ],
       "slots": [],
       "submissions": [],
       "solo": false,
       "keywords": [
-        "结构设计大赛"
-      ]
+        "挑战杯"
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w845880",
@@ -676,7 +1136,7 @@
       "month": 3,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "重点留意软件、AI应用、数媒游戏与交互设计。",
       "rules": "等当届类别、人数、是否允许单人上推及作品重复参赛限制。",
@@ -695,7 +1155,10 @@
       "solo": false,
       "keywords": [
         "计算机设计大赛"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w844764",
@@ -707,7 +1170,7 @@
       "month": 3,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "模拟经营、生产和财务决策",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -721,7 +1184,10 @@
       "solo": false,
       "keywords": [
         "企业竞争模拟"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w845128",
@@ -733,7 +1199,7 @@
       "month": 3,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "节能改造或调查报告",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -747,7 +1213,10 @@
       "solo": false,
       "keywords": [
         "节能减排"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w845543",
@@ -759,7 +1228,7 @@
       "month": 3,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "光电装置与应用方案",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -773,7 +1242,10 @@
       "solo": false,
       "keywords": [
         "光电设计"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w845596",
@@ -785,7 +1257,7 @@
       "month": 3,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "物理实验设计、报告与演示",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -799,7 +1271,10 @@
       "solo": false,
       "keywords": [
         "物理实验竞赛"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w845651",
@@ -811,7 +1286,7 @@
       "month": 3,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "整理数据并解释统计结果",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -825,7 +1300,10 @@
       "solo": false,
       "keywords": [
         "统计建模"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "woil",
@@ -837,7 +1315,7 @@
       "month": 3,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "能源与石油工程基础",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -856,7 +1334,10 @@
       "solo": false,
       "keywords": [
         "石油工程知识"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "wsim",
@@ -868,7 +1349,7 @@
       "month": 3,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "工程项目或企业运营仿真",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -882,7 +1363,10 @@
       "solo": false,
       "keywords": [
         "工程实践与创新能力"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "wbusiness",
@@ -894,7 +1378,7 @@
       "month": 3,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "经营决策与创业模拟",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -908,7 +1392,48 @@
       "solo": false,
       "keywords": [
         "学创杯"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
+    },
+    {
+      "id": "cradle",
+      "name": "摇篮杯大学生创新创业大赛",
+      "scope": "校内",
+      "category": "创新创业",
+      "stage": "待通知",
+      "source": "关注入口",
+      "month": 3,
+      "deadline": "",
+      "dueType": "",
+      "team": "等本届要求",
+      "fee": "待公布",
+      "content": "先准备用户问题、解决方案、商业验证和分工证据。",
+      "rules": "当届校内组织方式、限额及资格待学校通知。",
+      "schedule": "建议3月起查校内通知，月份仅是关注建议。",
+      "prep": "先准备用户问题、解决方案、商业验证和分工证据。",
+      "url": "https://bm.cugb.edu.cn/xgb/tzgg/",
+      "focus": "",
+      "more": [
+        {
+          "title": "教务处学生专区",
+          "url": "https://jwc.cugb.edu.cn/xszq/"
+        },
+        {
+          "title": "双创实践课程学时说明",
+          "url": "https://bm.cugb.edu.cn/xgb/c/2026-10-23/859739.shtml"
+        }
+      ],
+      "slots": [],
+      "submissions": [],
+      "solo": false,
+      "keywords": [
+        "摇篮杯"
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w849022",
@@ -920,7 +1445,7 @@
       "month": 4,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "英文定题演讲。先练脱稿表达和镜头交流。",
       "rules": "题目、时长、匿名及剪辑规则待发。练习视频先自用，避免提前发布。",
@@ -941,7 +1466,10 @@
         "21世纪杯",
         "21世纪报",
         "二十一世纪杯"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w850275",
@@ -953,7 +1481,7 @@
       "month": 4,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "英语叙事、画面和双语字幕。",
       "rules": "先核对本届人数、主题、配音、字幕和授权要求，再拍正式作品。",
@@ -967,7 +1495,10 @@
       "solo": false,
       "keywords": [
         "英语短视频"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w848360",
@@ -979,7 +1510,7 @@
       "month": 4,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "命题视觉设计、交互广告、短片等方向。",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -993,7 +1524,10 @@
       "solo": false,
       "keywords": [
         "广告艺术大赛"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w847324",
@@ -1005,7 +1539,7 @@
       "month": 4,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "关注数据安全、创新作品和校级选拔安排。",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1019,7 +1553,10 @@
       "solo": false,
       "keywords": [
         "信息安全与对抗技术"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w847425",
@@ -1031,7 +1568,7 @@
       "month": 4,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "硬笔或软笔书写",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1045,7 +1582,10 @@
       "solo": false,
       "keywords": [
         "书法"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w847671",
@@ -1057,7 +1597,7 @@
       "month": 4,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "海洋常识、地理与知识问答",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1071,7 +1611,10 @@
       "solo": false,
       "keywords": [
         "海洋知识"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w847704",
@@ -1083,7 +1626,7 @@
       "month": 4,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "工程设计和智能制造",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1097,7 +1640,10 @@
       "solo": false,
       "keywords": [
         "西门子杯"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w848354",
@@ -1109,7 +1655,7 @@
       "month": 4,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "英语词汇及限时答题",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1123,7 +1669,44 @@
       "solo": false,
       "keywords": [
         "词达人"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
+    },
+    {
+      "id": "innovate",
+      "name": "中国国际大学生创新大赛校内选拔",
+      "scope": "校内",
+      "category": "创新创业",
+      "stage": "待通知",
+      "source": "关注入口",
+      "month": 4,
+      "deadline": "",
+      "dueType": "",
+      "team": "等本届要求",
+      "fee": "待公布",
+      "content": "跟踪校内报名及各赛道限额，先梳理创新点和试用反馈。",
+      "rules": "当届校内组织方式、限额及资格待学校通知。",
+      "schedule": "建议4月起查校内通知，月份仅是关注建议。",
+      "prep": "跟踪校内报名及各赛道限额，先梳理创新点和试用反馈。",
+      "url": "https://bm.cugb.edu.cn/xgb/tzgg/",
+      "focus": "",
+      "more": [
+        {
+          "title": "教务处学生专区",
+          "url": "https://jwc.cugb.edu.cn/xszq/"
+        }
+      ],
+      "slots": [],
+      "submissions": [],
+      "solo": false,
+      "keywords": [
+        "中国国际大学生创新大赛"
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w850032",
@@ -1135,7 +1718,7 @@
       "month": 5,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "用英语分析跨文化误解、原因与解决过程。",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1149,7 +1732,10 @@
       "solo": false,
       "keywords": [
         "跨文化能力"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w850656",
@@ -1161,7 +1747,7 @@
       "month": 5,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "英文提案、学术海报与现场表达。",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1176,7 +1762,10 @@
       "keywords": [
         "全球胜任力",
         "国际胜任力"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w850029",
@@ -1188,7 +1777,7 @@
       "month": 5,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "模型求解、论文写作和实战模拟",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1201,8 +1790,12 @@
       "submissions": [],
       "solo": false,
       "keywords": [
-        "大学生数学建模竞赛"
-      ]
+        "我校第.*数学建模竞赛",
+        "全国大学生数学建模竞赛校内选拔"
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w850066",
@@ -1214,7 +1807,7 @@
       "month": 5,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "标本鉴定、地质综合应用与野外技能",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1228,7 +1821,10 @@
       "solo": false,
       "keywords": [
         "地质技能"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w850653",
@@ -1240,7 +1836,7 @@
       "month": 5,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "企业经营决策",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1254,7 +1850,10 @@
       "solo": false,
       "keywords": [
         "管理决策模拟"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w853189",
@@ -1266,7 +1865,7 @@
       "month": 6,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "解决具体需求的软硬件产品或创业实践。",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1281,7 +1880,10 @@
       "keywords": [
         "iCAN",
         "ICAN"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w851417",
@@ -1293,7 +1895,7 @@
       "month": 6,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "微积分等基础数学",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1306,8 +1908,12 @@
       "submissions": [],
       "solo": false,
       "keywords": [
-        "我校第.*大学生数学竞赛"
-      ]
+        "我校第.*大学生数学竞赛",
+        "地质大学.*大学生数学竞赛"
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w858052",
@@ -1319,7 +1925,7 @@
       "month": 9,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "从一个具体例子展开观点，练习英文表达和问答。",
       "rules": "正式稿由本人独立完成，等当届核对AI、剪辑、完整镜头和署名规则。",
@@ -1339,7 +1945,10 @@
       "keywords": [
         "国才杯",
         "外研社"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w858185",
@@ -1351,7 +1960,7 @@
       "month": 9,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "游戏、交互体验和创意技术方向。",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1365,7 +1974,10 @@
       "solo": false,
       "keywords": [
         "数字媒体科技作品"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w856890",
@@ -1377,7 +1989,7 @@
       "month": 9,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "文史哲常识和笔试",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1391,7 +2003,10 @@
       "solo": false,
       "keywords": [
         "人文知识"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "wmarket",
@@ -1403,7 +2018,7 @@
       "month": 9,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "数据收集、调查报告与答辩",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1417,7 +2032,10 @@
       "solo": false,
       "keywords": [
         "市场调查与分析"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w860259",
@@ -1429,7 +2047,7 @@
       "month": 10,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "根据企业问题设计能验证效果的AI应用。",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1444,7 +2062,10 @@
       "keywords": [
         "人工智能+",
         "人工智能＋"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w860128",
@@ -1456,7 +2077,7 @@
       "month": 10,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "个人限时编程与算法练习，和天梯校选分别跟踪。",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1470,11 +2091,14 @@
       "solo": false,
       "keywords": [
         "大学生程序设计竞赛"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w860302",
-      "name": "不动产估价技能大赛",
+      "name": "不动产估价技能大赛 · 新一届报名",
       "scope": "校内",
       "category": "经管商赛",
       "stage": "待通知",
@@ -1482,7 +2106,7 @@
       "month": 10,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "价值评估报告和答辩",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1496,7 +2120,10 @@
       "solo": false,
       "keywords": [
         "不动产估价"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w859220",
@@ -1508,7 +2135,7 @@
       "month": 10,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "大学物理笔试",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1522,7 +2149,10 @@
       "solo": false,
       "keywords": [
         "大学生物理竞赛"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w861593",
@@ -1534,7 +2164,7 @@
       "month": 11,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "基础化学与实验知识",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1548,7 +2178,10 @@
       "solo": false,
       "keywords": [
         "大学化学"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     },
     {
       "id": "w861871",
@@ -1560,7 +2193,7 @@
       "month": 11,
       "deadline": "",
       "dueType": "",
-      "team": "待当届通知",
+      "team": "等本届要求",
       "fee": "待公布",
       "content": "能源科技与知识问答",
       "rules": "等学校公布资格、组队和报名要求后再决定是否参加。",
@@ -1574,10 +2207,33 @@
       "solo": false,
       "keywords": [
         "能源知识"
-      ]
+      ],
+      "schoolUrl": "",
+      "schoolTitle": "",
+      "schoolLevel": "未见校方通知"
     }
   ],
   "winter": [
+    {
+      "when": "1月4日至9日",
+      "what": "先核对校内报名和比赛时间",
+      "how": "4日中午前交物理学术初赛材料，14:00开始预选课程，24:00前完成结构设计B组报名。5日美赛校内截止，7日超算初赛结束，9日超算决赛。",
+      "ids": [
+        "physics",
+        "w846511",
+        "mcm",
+        "hpc"
+      ]
+    },
+    {
+      "when": "1月至2月",
+      "what": "绿色+ 先按评分表准备材料",
+      "how": "明确赛道、分工和原创点，准备报名表、答辩PPT和对应报告。学校未单列交件截止，建议报名前备齐。",
+      "ids": [
+        "green",
+        "three"
+      ]
+    },
     {
       "when": "1月第一周",
       "what": "完成一个可玩的关卡",
@@ -1669,6 +2325,159 @@
         "w858185",
         "w860259"
       ]
+    }
+  ],
+  "verified": "2027-01-02",
+  "cet": [
+    {
+      "year": "2023",
+      "terms": [
+        {
+          "window": "4/27 10:00 至 5/8 17:00",
+          "url": "https://jwc.cugb.edu.cn/c/2023-04-19/776176.shtml"
+        },
+        {
+          "window": "9/13 10:00 至 9/26 17:00",
+          "url": "https://jwc.cugb.edu.cn/c/2023-09-07/786278.shtml"
+        }
+      ]
+    },
+    {
+      "year": "2024",
+      "terms": [
+        {
+          "window": "3/18 10:00 至 3/29 17:00",
+          "url": "https://jwc.cugb.edu.cn/c/2024-03-14/799377.shtml"
+        },
+        {
+          "window": "9/14 10:00 至 9/25 17:00",
+          "url": "https://jwc.cugb.edu.cn/c/2024-09-09/808984.shtml"
+        }
+      ]
+    },
+    {
+      "year": "2025",
+      "terms": [
+        {
+          "window": "3/14 10:00 至 3/25 17:00",
+          "url": "https://jwc.cugb.edu.cn/c/2025-03-10/821551.shtml"
+        },
+        {
+          "window": "9/18 09:00 至 9/26 17:00",
+          "url": "https://jwc.cugb.edu.cn/c/2025-09-04/831281.shtml"
+        }
+      ]
+    },
+    {
+      "year": "2026",
+      "terms": [
+        {
+          "window": "3/16 10:00 至 4/2 17:00",
+          "url": "https://jwc.cugb.edu.cn/c/2026-03-10/845280.shtml"
+        },
+        {
+          "window": "9/21 12:30 至 9/28 17:00",
+          "url": "https://jwc.cugb.edu.cn/c/2026-09-10/856851.shtml"
+        }
+      ]
+    }
+  ],
+  "study": [
+    {
+      "name": "本科生预选",
+      "start": "2027-01-04 14:00",
+      "end": "2027-01-10 23:59",
+      "note": "中选概率均等。先核必修、限选，再选任选课。",
+      "watch": false,
+      "url": "https://jwc.cugb.edu.cn/c/2026-12-30/864977.shtml"
+    },
+    {
+      "name": "系统筛选",
+      "start": "2027-01-11 09:00",
+      "end": "2027-01-11 12:00",
+      "note": "容量不足时随机筛选，12:00 后核对是否落选。",
+      "watch": false,
+      "url": "https://jwc.cugb.edu.cn/c/2026-12-30/864977.shtml"
+    },
+    {
+      "name": "正选开放",
+      "start": "2027-01-11 15:00",
+      "end": "2027-01-17 23:59",
+      "note": "先到先得，额满即止。提前登录并准备替代课程。",
+      "watch": false,
+      "url": "https://jwc.cugb.edu.cn/c/2026-12-30/864977.shtml"
+    },
+    {
+      "name": "课程调整",
+      "start": "2027-01-18",
+      "end": "2027-01-19",
+      "note": "部分课程可能停开，调整后再次检查选课结果。",
+      "watch": false,
+      "url": "https://jwc.cugb.edu.cn/c/2026-12-30/864977.shtml"
+    },
+    {
+      "name": "补退选",
+      "start": "2027-02-22 10:00",
+      "end": "2027-02-28 23:59",
+      "note": "开学第一周补、退选。结束后不能再退选。",
+      "watch": false,
+      "url": "https://jwc.cugb.edu.cn/c/2026-12-30/864977.shtml"
+    },
+    {
+      "name": "重修选课",
+      "start": "2027-03-01 10:00",
+      "end": "2027-03-07 23:59",
+      "note": "有不及格课程时进入“重修重考报名”。",
+      "watch": false,
+      "url": "https://jwc.cugb.edu.cn/c/2026-12-30/864977.shtml"
+    },
+    {
+      "name": "查六级报名公告（提醒）",
+      "start": "2027-03-01 08:30",
+      "end": "2027-03-01 08:45",
+      "note": "这是查公告提醒，不是官方开报时间。查看地大当期资格核对、分批开放时间和缴费要求。",
+      "watch": true,
+      "url": "https://jwc.cugb.edu.cn/xszq/"
+    },
+    {
+      "name": "查六级报名公告（提醒）",
+      "start": "2027-03-10 08:30",
+      "end": "2027-03-10 08:45",
+      "note": "这是查公告提醒，不是官方开报时间。查看地大当期资格核对、分批开放时间和缴费要求。",
+      "watch": true,
+      "url": "https://jwc.cugb.edu.cn/xszq/"
+    },
+    {
+      "name": "查六级报名公告（提醒）",
+      "start": "2027-03-14 08:30",
+      "end": "2027-03-14 08:45",
+      "note": "这是查公告提醒，不是官方开报时间。查看地大当期资格核对、分批开放时间和缴费要求。",
+      "watch": true,
+      "url": "https://jwc.cugb.edu.cn/xszq/"
+    },
+    {
+      "name": "查六级报名公告（提醒）",
+      "start": "2027-09-01 08:30",
+      "end": "2027-09-01 08:45",
+      "note": "这是查公告提醒，不是官方开报时间。查看地大当期资格核对、分批开放时间和缴费要求。",
+      "watch": true,
+      "url": "https://jwc.cugb.edu.cn/xszq/"
+    },
+    {
+      "name": "查六级报名公告（提醒）",
+      "start": "2027-09-10 08:30",
+      "end": "2027-09-10 08:45",
+      "note": "这是查公告提醒，不是官方开报时间。查看地大当期资格核对、分批开放时间和缴费要求。",
+      "watch": true,
+      "url": "https://jwc.cugb.edu.cn/xszq/"
+    },
+    {
+      "name": "查六级报名公告（提醒）",
+      "start": "2027-09-14 08:30",
+      "end": "2027-09-14 08:45",
+      "note": "这是查公告提醒，不是官方开报时间。查看地大当期资格核对、分批开放时间和缴费要求。",
+      "watch": true,
+      "url": "https://jwc.cugb.edu.cn/xszq/"
     }
   ]
 }
